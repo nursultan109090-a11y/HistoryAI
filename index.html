@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HistoryAI — Image Generator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101116;color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:24px}
+main{max-width:650px;margin:50px auto}
+h1{font-size:38px;margin-bottom:8px}
+p{color:#aaa}
+.panel{background:#1b1c24;padding:22px;border-radius:18px;margin-top:25px}
+textarea{width:100%;height:130px;background:#101116;color:white;border:1px solid #383944;border-radius:12px;padding:14px;font-size:16px;resize:vertical}
+button{width:100%;padding:15px;margin-top:15px;border:0;border-radius:12px;background:#7959ff;color:white;font-size:17px;font-weight:bold}
+button:disabled{opacity:.5}
+#status{margin-top:15px;color:#aaa}
+#result{width:100%;margin-top:20px;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>HistoryAI</h1>
+<p>Создавай кинематографичные изображения для исторических видео.</p>
+<div class="panel">
+<h3>Описание изображения</h3>
+<textarea id="prompt" placeholder="Например: древний город во время сильной грозы, кинематографичный стиль..."></textarea>
+<button id="generate">Создать изображение</button>
+<div id="status">Генератор готов к подключению.</div>
+<img id="result" hidden>
+</div>
+</main>
+</body>
+</html>
