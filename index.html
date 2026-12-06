@@ -25,6 +25,11 @@ button:disabled{opacity:.5}
 <div class="panel">
 <h3>Описание изображения</h3>
 <textarea id="prompt" placeholder="Например: древний город во время сильной грозы, кинематографичный стиль..."></textarea>
+<label for="format">Формат изображения</label>
+<select id="format" style="width:100%;padding:12px;margin-top:10px;background:#101116;color:white;border:1px solid #383944;border-radius:10px">
+<option value="9:16">9:16 — YouTube Shorts</option>
+<option value="16:9">16:9 — Горизонтальное видео</option>
+</select>
 <button id="generate">Создать изображение</button>
 <div id="status">Генератор готов.</div>
 <img id="result" hidden alt="Сгенерированное изображение">
@@ -36,6 +41,7 @@ import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.m
 
 const button = document.getElementById("generate");
 const promptInput = document.getElementById("prompt");
+const formatInput = document.getElementById("format");
 const status = document.getElementById("status");
 const resultImage = document.getElementById("result");
 
@@ -60,12 +66,16 @@ button.addEventListener("click", async () => {
 
         status.textContent = "Создаём изображение. Подожди...";
 
+        const [width, height] = formatInput.value === "9:16"
+            ? [768, 1360]
+            : [1360, 768];
+
         const response = await client.predict("/infer", [
             prompt,
             0,
             true,
-            1024,
-            1024,
+            width,
+            height,
             4
         ]);
 
