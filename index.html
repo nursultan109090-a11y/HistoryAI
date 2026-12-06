@@ -6,13 +6,13 @@
 <title>HistoryAI — Image Generator</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101116;color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:24px}
+body{margin:0;background:#101116;color:white;font-family:Arial,sans-serif;min-height:100vh;padding:24px}
 main{max-width:650px;margin:50px auto}
 h1{font-size:38px;margin-bottom:8px}
 p{color:#aaa}
 .panel{background:#1b1c24;padding:22px;border-radius:18px;margin-top:25px}
 textarea{width:100%;height:130px;background:#101116;color:white;border:1px solid #383944;border-radius:12px;padding:14px;font-size:16px;resize:vertical}
-button{width:100%;padding:15px;margin-top:15px;border:0;border-radius:12px;background:#7959ff;color:white;font-size:17px;font-weight:bold}
+button{width:100%;padding:15px;margin-top:15px;border:0;border-radius:12px;background:#7959ff;color:white;font-size:17px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 #status{margin-top:15px;color:#aaa}
 #result{width:100%;margin-top:20px;border-radius:12px}
@@ -26,9 +26,67 @@ button:disabled{opacity:.5}
 <h3>Описание изображения</h3>
 <textarea id="prompt" placeholder="Например: древний город во время сильной грозы, кинематографичный стиль..."></textarea>
 <button id="generate">Создать изображение</button>
-<div id="status">Генератор готов к подключению.</div>
-<img id="result" hidden>
+<div id="status">Генератор готов.</div>
+<img id="result" hidden alt="Сгенерированное изображение">
 </div>
 </main>
+
+<script type="module">
+import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+
+const button = document.getElementById("generate");
+const promptInput = document.getElementById("prompt");
+const status = document.getElementById("status");
+const resultImage = document.getElementById("result");
+
+let client = null;
+
+button.addEventListener("click", async () => {
+    const prompt = promptInput.value.trim();
+
+    if (!prompt) {
+        status.textContent = "Сначала введи описание изображения.";
+        return;
+    }
+
+    button.disabled = true;
+    resultImage.hidden = true;
+    status.textContent = "Подключаемся к FLUX...";
+
+    try {
+        if (!client) {
+            client = await Client.connect("black-forest-labs/FLUX.1-schnell");
+        }
+
+        status.textContent = "Создаём изображение. Подожди...";
+
+        const response = await client.predict("/infer", [
+            prompt,
+            0,
+            true,
+            1024,
+            1024,
+            4
+        ]);
+
+        const image = response.data[0];
+        const imageUrl = typeof image === "string" ? image : image?.url;
+
+        if (!imageUrl) {
+            throw new Error("Не удалось получить ссылку на изображение.");
+        }
+
+        resultImage.src = imageUrl;
+        resultImage.hidden = false;
+        status.textContent = "Изображение готово!";
+
+    } catch (error) {
+        console.error(error);
+        status.textContent = "Ошибка: " + (error.message || error);
+    } finally {
+        button.disabled = false;
+    }
+});
+</script>
 </body>
 </html>
