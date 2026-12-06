@@ -33,6 +33,10 @@ button:disabled{opacity:.5}
 <button id="generate">Создать изображение</button>
 <div id="status">Генератор готов.</div>
 <img id="result" hidden alt="Сгенерированное изображение">
+<a id="download" hidden download="HistoryAI.png"
+style="display:block;text-align:center;margin-top:12px;padding:14px;background:#292a35;color:white;border-radius:12px;text-decoration:none;font-weight:bold">
+Скачать изображение
+</a>
 </div>
 
 <h3 style="margin-top:30px">История генераций</h3>
@@ -48,6 +52,7 @@ const promptInput = document.getElementById("prompt");
 const formatInput = document.getElementById("format");
 const status = document.getElementById("status");
 const resultImage = document.getElementById("result");
+const downloadLink = document.getElementById("download");
 const historyBox = document.getElementById("history");
 
 let client = null;
@@ -93,6 +98,8 @@ button.addEventListener("click", async () => {
 
         resultImage.src = imageUrl;
         resultImage.hidden = false;
+        downloadLink.href = imageUrl;
+        downloadLink.hidden = false;
 
         const thumbnail = document.createElement("img");
         thumbnail.src = imageUrl;
