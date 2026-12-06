@@ -34,6 +34,10 @@ button:disabled{opacity:.5}
 <div id="status">Генератор готов.</div>
 <img id="result" hidden alt="Сгенерированное изображение">
 </div>
+
+<h3 style="margin-top:30px">История генераций</h3>
+<div id="history" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px"></div>
+
 </main>
 
 <script type="module">
@@ -44,6 +48,7 @@ const promptInput = document.getElementById("prompt");
 const formatInput = document.getElementById("format");
 const status = document.getElementById("status");
 const resultImage = document.getElementById("result");
+const historyBox = document.getElementById("history");
 
 let client = null;
 
@@ -88,6 +93,22 @@ button.addEventListener("click", async () => {
 
         resultImage.src = imageUrl;
         resultImage.hidden = false;
+
+        const thumbnail = document.createElement("img");
+        thumbnail.src = imageUrl;
+        thumbnail.alt = prompt;
+        thumbnail.style.cssText = "width:100%;border-radius:10px;cursor:pointer";
+        thumbnail.addEventListener("click", () => {
+            resultImage.src = imageUrl;
+            resultImage.hidden = false;
+            window.scrollTo({top: 0, behavior: "smooth"});
+        });
+        historyBox.prepend(thumbnail);
+
+        while (historyBox.children.length > 10) {
+            historyBox.lastElementChild.remove();
+        }
+
         status.textContent = "Изображение готово!";
 
     } catch (error) {
